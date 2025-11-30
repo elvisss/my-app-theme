@@ -1,19 +1,20 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useTheme } from 'next-themes'
 
 export const ThemeSwitch = () => {
-  const [mounted, setMounted] = useState(false)
   const { theme, setTheme } = useTheme()
+  const [isMounted, setIsMounted] = useState(false);
 
-  // useEffect only runs on the client, so now we can safely show the UI
+
   useEffect(() => {
-    setMounted(true)
-  }, [])
+    setIsMounted(true);
+    return () => setIsMounted(false);
+  }, []);
 
-  if (!mounted) {
-    return null
+  if (!isMounted) {
+    return null;
   }
 
   return (
